@@ -1,5 +1,7 @@
 
 # "ui.background" = { bg = "rose_bg", fg = "black"}
+
+"ui.background" = {bg="rose_bg",fg="#500050"}
  
 "ui.background.separator" = { fg = "ylw_bdr"} 
 
@@ -24,13 +26,14 @@
 
 "ui.virtual.ruler" = { bg = "rose_bg"}
 
-"ui.popup" = { fg = "black", bg = "ylw_sfce" }
+"ui.popup" = { fg = "black", bg = "ylw_bg" }
 "ui.window" = { fg = "red", bg = "ylw_bdr" }
-"ui.help" = { fg = "lilac", bg = "ylr_sfce" }
-# "ui.text.focus" = { fg = "mint" }
-"ui.menu" = { fg = "black", bg = "ylr_sfce" }
-"ui.menu.selected" = { fg = "black", bg = "ylr_sfce" }
-# 
+"ui.help" = { fg = "lilac", bg = "ylw_sfce" }
+"ui.text.focus" = { fg = "#000000", bg="ylw_sfce" }
+"ui.menu" = { fg = "black", bg = "rose_sfce" }
+"ui.menu.scroll" = {fg="#ffffff",bg="#000000"}
+"ui.menu.selected" = { fg = "black", bg = "ylw_sfce" }
+ 
 "ui.virtual.whitespace" = { fg = "rose_sfce" }
 "ui.virtual.indent-guide" = { fg = "red" }
 "ui.virtual.inlay-hint" = { fg = "red", bg="blue" }
@@ -41,14 +44,26 @@
 "type" = "bleu"
 "constant" = "jaune"
 "string" = "vert"
-"comment" = "grey"
+"comment" = {fg="#666666",modifiers=["italic"]}
+"comment.line" = { modifiers=["italic"]}
 "variable" = "grey"
 "label" = "grey"
-"punctuation" = "cyan"
+"punctuation" = {fg="cyan"}
 "keyword" = "bleu"
 "operator"="grey"
 "function"="magenta"
 
+"diagnostic" = {fg="black",bg="rose_bg",underline={color="#ff0000",style="dotted"},modifiers = ["underlined"]}
+
+"markup.heading" = {underline = { color = "#ff0000", style = "curl"}}
+"markup.heading.marker" = { fg = "rose_bdr", modifiers = ["bold"] }
+"markup.heading.1" = { fg = "rose_bdr",underline = { color = "#ff0000", style = "simple"}, modifiers = ["underlined","bold"] }
+"markup.heading.2" = { fg = "black", underline = { color = "#ff0000", style = "curl"}, modifiers = ["bold"] }
+"markup.heading.3" = { fg = "black", underline = { style = "dotted"}, modifiers = ["italic","underlined"] }
+
+"markup.bold" = {modifiers = ["bold"]}
+"markup.italic" = {modifiers=["italic"]}
+"markup.strikethrough" = {modifiers=["crossed_out"]}
 
 
 [palette]
@@ -75,5 +90,6 @@
 "bleu" = "#1c7e9c" #base0e
 "magenta" = "#c81471" #base0d
 "cyan" = "#06843c" #base0c
-# "gris" = "grey" #base0f
+"gris" = "#555555" #base0f
+
 

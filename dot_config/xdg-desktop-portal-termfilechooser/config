@@ -1,7 +1,2 @@
 [filechooser]
-cmd='yazi-wrapper.sh'
-env=TERMCMD='wezterm -e'
-env=VARIABLE2=VALUE2
-default_dir=$HOME
-open_mode = suggested
-save_mode = last
+cmd=/home/nestor/.config/xdg-desktop-portal-termfilechooser/fnnn

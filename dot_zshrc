@@ -2,9 +2,31 @@
 # ZSH #
 #######
 
+#########
+# THEME #
+#########
+
+source "$HOME/.config/zsh/themes/bira.zsh"
 
 zstyle ':omz:update' mode auto      # update automatically without asking
 zstyle ':omz:update' frequency 5
+
+###############
+# COMPLETIONS #
+###############
+
+fpath=(~/.config/zsh/completions $fpath)
+autoload -Uz compinit
+# if [[ -n ${ZDOTDIR:-} && -f $ZDOTDIR/.zshrc ]]; then
+#   # (rien de spécial, juste pour la lisibilité)
+# fi
+
+# # Regénérer zcompdump une fois par jour max (démarrage rapide)
+# if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump("#qN.mh-24") ]]; then
+#   compinit
+# else
+#   compinit -d ~/.cache/zsh/zcompdump
+# fi
 
 ################
 # SOURCE & ENV #
@@ -14,11 +36,6 @@ if [ -e /home/nestor/.cargo/env ]; then . "$HOME/.cargo/env" ; fi
 [[ ! -r '/home/nestor/.opam/opam-init/init.zsh' ]] || source '/home/nestor/.opam/opam-init/init.zsh' > /dev/null 2> /dev/null
 plugins=(git)
 if [ -e /home/nestor/.nix-profile/etc/profile.d/nix.sh ]; then . /home/nestor/.nix-profile/etc/profile.d/nix.sh; fi 
-if [ -e $ZSH/oh-my-zsh.sh ] ; then
-  source $ZSH/oh-my-zsh.sh
-else
-  echo "Oh-My-ZSH not installed"
-fi
 [[ -f ~/.cache/color-sequences ]] && (cat ~/.cache/color-sequences &)
 if [ -e /home/nestor/.cargo/env ]; then . "$HOME/.cargo/env" ; fi
 
@@ -27,10 +44,11 @@ if [ -e /home/nestor/.cargo/env ]; then . "$HOME/.cargo/env" ; fi
 # ALIAS #
 #########
 
-alias ocaml="rlwrap ocaml"
+# alias ocaml="rlwrap ocaml"
 alias proj="tmuxinator start"
 alias untar="tar -xvf"
 alias datemd="date --iso-8601=minutes"
+alias graph="dot -Tsvg -o"
 
 ################
 # NIRI STARTUP #
@@ -45,7 +63,88 @@ fi
 # FUNCTIONS #
 #############
 
-dot() {
+conf() {
   chezmoi edit "$@" && chezmoi apply
+}
+
+manpdf() {
+    local page="$1"
+    local source
+    local name
+    local output
+
+    name="${page//\//-}"
+    output="$HOME/.cache/man-pdf/$name.pdf"
+
+    mkdir -p "$HOME/.cache/man-pdf"
+
+    source="$(man -w "$page")" || return 1
+
+    if [ ! -s "$output" ]; then
+        mandoc -Tpdf "$source" >"$source".pdf 
+            
+            # pandoc \
+            #     -f html \
+            #     -t html5 \
+            #     --standalone \
+            #     --toc \
+            #     --pdf-engine=weasyprint \
+            #     -o "$output" || {
+            #         rm -f "$output"
+            #         return 1
+            #     }
+    fi
+
+    # zathura "$output"
+}
+
+# cd() {
+#     builtin cd "$@"
+#     if [ -n "$TMUX" ]; then
+#         tmux set-option -p pane_current_path "$PWD"
+#     fi
+# }
+bindkey '^[[1;5C' forward-word      # xterm / la plupart des terminaux modernes
+bindkey '^[[1;5D' backward-word
+#compdef niri
+
+lsdev() {
+  command lsblk --json --output NAME,MODEL,TRAN,SIZE,MOUNTPOINT |
+    jq -r '
+      def clean:
+        if . == null then "" else gsub("^\\s+|\\s+$"; "") end;
+
+      def emit($prefix; $is_last; $is_root):
+        . as $node
+        | (
+            (if $is_root then "" else $prefix + (if $is_last then "└── " else "├── " end) end)
+            + (if $is_root then
+                 (if $node.tran == "usb" then "" elif $node.tran == "sata" then "󰋊" else "󰋊" end)
+               else "󰋊" end)
+            + " " + $node.name
+            + "\t" + ($node.model | clean)
+            + "\t" + ($node.tran // "")
+            + "\t" + ($node.size // "")
+            + "\t" + (if $node.mountpoint then "󰉋 " + $node.mountpoint else "" end)
+          ),
+          (
+            ($node.children // [])
+            | to_entries[]
+            | . as $entry
+            | $entry.value
+            | emit(
+                (if $is_root then "" else $prefix + (if $is_last then "    " else "│   " end) end);
+                ($entry.key == (($node.children | length) - 1));
+                false
+              )
+          );
+
+      .blockdevices
+      | to_entries[]
+      | .value
+      | emit(""; true; true); 
+      | emit(""; true; true);
+    ' |
+    column -t -s $'\t'
 }
 

@@ -2,7 +2,12 @@
 name = "markdown"
 auto-format = true
 language-servers = ["marksman"]
+file-types = ["md", "txt"]
 formatter = { command = "dprint", args = ["fmt", "--stdin", "md"]}
+
+# [language-server.ltex]
+# command = "/nix/store/srpka0rg1fjmkxhvadjv2yfrxvcrfghv-user-environment/bin/ltex-ls-plus"
+# config = { ltex.language = "fr" }
 
 [language-server.emmet-lsp]
 command = "emmet-language-server"

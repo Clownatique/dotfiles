@@ -22,7 +22,6 @@
     rlwrap
     sqlite
     jq
-    ddcutil
     wmctrl
     typst
     typstyle
@@ -31,11 +30,30 @@
     #######
     # EDC #
     #######
+    md2pdf
+    # python314.weas
     unzip
+    ffmpeg
     git
     chezmoi
     usbutils
     oh-my-zsh
+    jq
+    wget
+    gnumake
+    coreutils
+    cht-sh
+    pstree
+    net-tools
+    pavucontrol
+    postgresql
+    # python315
+    sqlite
+    stdman
+    man-pages
+    man-pages-posix
+    yt-dlp
+    hugo
     #######
     # IDE #
     #######
@@ -46,7 +64,10 @@
     # taplo
     # nixd
     # emmet-language-server
+    # lldb
+    # ltex-ls-plus
     # clang-tools
+    # cargo
     # ocamlPackages.lsp
     # vscode-css-languageserver
     # superhtml

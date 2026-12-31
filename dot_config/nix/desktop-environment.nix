@@ -21,60 +21,55 @@
 
   programs.niri.enable = true;
 
-  xdg.portal.enable = true; 
-  xdg.portal.config.niri = {
-    "org.freeedesktop.impl.portal.FileChooser" = [ "kde" ]; # wip: to change into nnn
+  xdg.portal={
+    enable = true; 
+    extraPortals = [
+      pkgs.xdg-desktop-portal-termfilechooser
+    ];
   };
   security.polkit.enable = true;
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.swaylock = {};
 
-  services.devmon.enable = true;
-  services.gvfs.enable = true;
-  services.udisks2.enable = true;
-
   services.mopidy = {
-	enable = true;
-	extensionPackages = with pkgs; [
-	  mopidy-local
-	  mopidy-mpd
-	  mopidy-tidal
-	  mopidy-ytmusic
-	];
-	settings ={
-	    core={
-	      restore_state = true;
-	    };
-	    audio = {
-	      output = "autoaudiosink";
-	    };
+    enable = true;
+    extensionPackages = with pkgs; [
+      mopidy-local
+      mopidy-tidal
+      mopidy-iris
+      # mopidy-mpd
+    ];
+    settings ={
+      core={
+        restore_state = true;
+      };
+      audio = {
+        mixer = "none";
+        mixer_volume=100;
+        output = "pipewiresink";
+      };
 
       local = {
-    		enabled = true;
-    		media_dir = "/tmp/Music";
-    		data_dir =  "$HOME/Music/data";
-    		scan_timeout = 1000;
-    	};
+        enabled = true;
+        media_dir = "$HOME/media/Mopidy";
+        data_dir =  "$HOME/media/Mopidy/data";
+        scan_timeout = 1000;
+      };
 
-			logging = {
-  			color = true;
-  			console_format = "%(levelname)-8s %(message)s";
-  			debug_format = "%(levelname)-8s %(asctime)s [%(process)d:%(threadName)s] %(name)s\n";
-  			debug_file = "mopidy.log";
-  			verbosity = 0;
-			};
+      logging = {
+        color = true;
+        console_format = "%(levelname)-8s %(message)s";
+        debug_format = "%(levelname)-8s %(asctime)s [%(process)d:%(threadName)s] %(name)s\n";
+        debug_file = "mopidy.log";
+        verbosity = 4;
+      };
 
-			mpd = {
-  			enabled = true;
-        hostname = "::";
-  		};
-  		
-			ytmusic = {
-  			enabled = false;
-  			auth_json = "/tmp/auth.json";
-  		};
-
-			tidal = {
+      mpd = {
+        enabled = false;
+        # hostname = "127.0.0.1";
+      };
+      
+      tidal = {
         enabled = true;
         quality = "LOSSLESS";
         auth_method = "OAUTH";
@@ -82,11 +77,11 @@
         lazy = false;
         login_method = "AUTO";
       };
-  	};
+    };
 	};
   environment.systemPackages = with pkgs;
   [
-    wl-screenrec
+    wf-recorder
     qt6Packages.qt6ct
     libsForQt5.qt5ct
     kdePackages.breeze
@@ -100,12 +95,15 @@
     mpv
     imv
     (pkgs.nnn.override { withNerdIcons= true; })
+    xdg-desktop-portal-termfilechooser
     fuzzel
+    keepassxc
+    aerc
+    luakit
 
     ############
     # DE TOOLS #
     ############
-    
     wl-clipboard
     wlsunset
     dunst
@@ -117,6 +115,11 @@
     xwayland-satellite
     power-profiles-daemon
     brightnessctl
+    ddcutil
+    graphviz
+    rlwrap
+    gst_all_1.gstreamer
+    rtorrent
     bemoji # too useful to not be in here 
     wob
     fzf #(not so used yet)
@@ -124,19 +127,34 @@
     fastfetch
     libnotify
     mpd
-    tidal-dl
     mpd-mpris
-    cava
     anki
     syncthing
-    ungoogled-chromium
-    bitwarden-cli
+    keepassxc
     calcurse # calendar thing
+    bluetui
+    crosspipe
+    discordo
+    chezmoi
+    signal-cli
 
     kdePackages.dolphin
     kdePackages.qtsvg 
     kdePackages.kio # needed since 25.11
     kdePackages.kio-fuse #to mount remote filesystems via FUSE
     kdePackages.kio-extras #extra protocols support (sftp, fish and more)
+    qt5.qtbase
+    qt5.qtwayland
+    libxcb
+    xcbutil
+    xcbutilkeysyms
+    xcbutilwm
+    xcbutilimage
+    xcbutilrenderutil
   ];
+  qt5.enable = true;
+  environment.variables = {
+    QT_QPA_PLATFORM_PLUGIN_PATH="${pkgs.qt5.qtbase.bin}/lib/qt-${pkgs.qt5.qtbase.version}/plugins"; 
+    QT_QPA_PLATFORM="xcb";
+};
 }

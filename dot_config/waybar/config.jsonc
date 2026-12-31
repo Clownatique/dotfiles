@@ -33,13 +33,17 @@
     ]
   },
   "custom/recorder": {
-    "interval": 5,
-    "exec-if":"pgrep wf-recorder",
-    "exec":"echo 󰑋:$(ps --pid `pidof wf-recorder` -o etime|tail -n1)",
-    "on-click":"$HOME.config/waybar/script/wf-recorder.sh"
-    // "on-click": "pkill -INT wf-recorder",
+    // "interval": 1,
+    // "hide-empty-text":false,
+    // "exec":"$HOME/.config/waybar/script/wf-info.sh",
+    // "on-click":"$HOME/.config/waybar/script/wf-recorder.sh"
+		// "format": "",
+		// "return-type": "json",
+    "format": "{text}",
+		"interval": 1,
+		"exec": "echo 󰑋:$(ps --pid $(pidof wf-recorder ) -o etime|tail -n1)",
+		"exec-if": "pgrep wf-recorder"
   },
-
   "custom/kdeconnect": {
     "exec":"$HOME/.config/waybar/script/kdeconnect.sh",
     "interval":120,
@@ -127,10 +131,11 @@
     // "interface": "wlp2*", // (Optional) To force the use of this interface
     "format-wifi": "({signalStrength}%) {essid} ",
     "format-ethernet": "{ipaddr}/{cidr} 󰈀",
-    "tooltip-format": "{ipaddr}/{cidr} via {gwaddr} 󰛳",
+    "tooltip-format": "{essid} on {ipaddr}/{cidr}",
     "format-linked": "{ifname} (No IP) ",
     "format-disconnected": "󱛅",
-    "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    "format-alt": "{ifname}: {ipaddr}/{cidr}",
+    "max-length":25
   },
   "pulseaudio": {
     // "scroll-step": 1, // %, can be a float

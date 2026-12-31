@@ -1,5 +1,5 @@
 binds {
-    Mod+Y { spawn-sh "footclient -a helix -- hx" ;}
+    Mod+Y { spawn-sh "footclient -a helix -- hx --working-dir cours" ;}
     Mod+E  { spawn-sh "footclient -a file-explorer -- nnn";}
     Mod+a { spawn-sh "bemoji";}
     Mod+s {spawn-sh "footclient -a mopidy -o'main.locked-title=yes' -TMoPiDy -- $HOME/.local/bin/mopytui --theme daylight";}
@@ -9,6 +9,10 @@ binds {
     Mod+Shift+T  { spawn "foot";}
     Mod+D  { spawn-sh "fuzzel";}
     Mod+Alt+L  { spawn "swaylock";}
-    Mod+z { spawn-sh "bash $HOME/.config/niri/scripts/screen-menu.sh";}
-    Mod+Backspace { spawn-sh "bash $HOME/.config/niri/scripts/powermenu.sh";}
+    Mod+z { spawn-sh "bash $HOME/.config/niri/scripts/screen-menu.sh ";}
+    Mod+n { spawn-sh "bash $HOME/.config/niri/scripts/rofi-menu.sh";}
+    Mod+Backspace { spawn-sh "$HOME/.config/niri/scripts/dmenu.sh ";}
+    Mod+c { spawn-sh "foot -a calc -- python3 -qi -c 'import os'";}
+    Shift+F4 {spawn-sh "bash $HOME/.local/bin/quickcam";}
+    Shift+F3 {spawn-sh "foot -omain.font=FiraCodeNerdFont:size=10 -Tcowsay ~/.config/niri/scripts/cowsay";}
 }

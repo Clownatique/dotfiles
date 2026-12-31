@@ -105,6 +105,7 @@ binds{
     Mod+Ctrl+Alt+Down  { move-window-down-or-to-workspace-down; }
     mod+ctrl+alt+up  {  move-window-up-or-to-workspace-up; }
     Mod+Ctrl+Alt+Right { move-window-to-monitor-right; }
+    Mod+Alt+l { spawn-sh 'swaylock'; }
     // ernatively, there are commands to move just a single window:
     // Alternatively, there are commands to move just a single window:
     // Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
